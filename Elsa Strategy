@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeyElsa AI: Your AI Crypto Copilot Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define Reddish Theme Colors */
+        :root {
+            --primary-red: #E74C3C; /* A vibrant, eye-catching red */
+            --light-red: #FADBD8; /* Soft, very light red/pink for backgrounds */
+            --dark-red: #C0392B; /* Deeper red for accents and contrasts */
+            --medium-red: #D35400; /* A slightly more orange-red for variety */
+            --text-dark: #2C3E50; /* Dark blue-gray for main text */
+            --text-light: #ffffff; /* White text for dark backgrounds */
+            --background-light: #FDF2F0; /* Off-white with a hint of red for page background */
+            --grey-text: #7F8C8D; /* Muted grey for secondary info */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for better scrolling/content flow */
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .infographic-container {
+            width: 100%;
+            max-width: 1024px;
+            background-color: var(--text-light);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark-red);
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            line-height: 1.1;
+            text-align: center;
+        }
+        .header p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-top: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .main-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .feature-card {
+            background-color: var(--light-red);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--dark-red);
+        }
+        .feature-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-red);
+            line-height: 1;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .why-it-matters-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .chain-pill {
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .considerations-section li::before {
+            content: '•';
+            color: var(--dark-red);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-weight: bold;
+        }
+        .considerations-section ul { list-style: none; padding-left: 0; }
+        .considerations-section li { position: relative; padding-left: 1.8rem; margin-bottom: 0.7rem; font-size: 0.95rem; line-height: 1.5; color: var(--text-dark); }
+        .considerations-section { margin-top: 1.5rem; background-color: var(--light-red); padding: 1.5rem; border-radius: 1rem; }
+
+        .cta-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .cta-footer a {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 2.5rem;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .cta-footer a:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-5px);
+        }
+
+        /* LLM Feature Styling */
+        #llm-strategy-section {
+            border: 2px solid var(--primary-red);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            background-color: #FEF7F6;
+        }
+        #llm-strategy-section h2 {
+            color: var(--primary-red);
+        }
+        #strategy-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--light-red);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            resize: none;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+            transition: border-color 0.3s;
+        }
+        #strategy-input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+        }
+        #generate-btn {
+            background-color: var(--medium-red);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-radius: 2rem;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 5px 15px rgba(211, 84, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        #generate-btn:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+        }
+        #generate-btn:disabled {
+            background-color: var(--grey-text);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        #strategy-output {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 1rem;
+            min-height: 100px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            white-space: pre-wrap;
+            line-height: 1.7;
+            border-left: 4px solid var(--primary-red);
+        }
+        .sources-list {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--grey-text);
+            padding-left: 1rem;
+        }
+        .sources-list a {
+            color: var(--dark-red);
+            text-decoration: underline;
+        }
+        #loading-indicator {
+            display: none;
+            font-style: italic;
+            color: var(--primary-red);
+            margin-top: 1rem;
+            font-weight: 600;
+            animation: flash 1s infinite;
+        }
+        @keyframes flash {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Character Styling */
+        .elsa-character {
+            position: absolute;
+            width: 180px;
+            height: auto;
+            top: 25px;
+            right: 25px;
+            z-index: 10;
+            transform: rotate(5deg);
+            animation: floatCharacter 3s ease-in-out infinite alternate;
+        }
+        @keyframes floatCharacter {
+            from { transform: translateY(0px) rotate(5deg); }
+            to { transform: translateY(-10px) rotate(5deg); }
+        }
+        @media (max-width: 767px) {
+            .elsa-character {
+                width: 100px;
+                top: 10px;
+                right: 10px;
+            }
+            .header h1 { font-size: 2.2rem; }
+            .header p { font-size: 1rem; }
+            .section-header { font-size: 1.5rem; }
+            .feature-card h3 { font-size: 1.1rem; }
+            .feature-card p { font-size: 0.85rem; }
+            .cta-footer a { font-size: 1rem; padding: 0.6rem 1.5rem; }
+            .infographic-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-container">
+        <!-- Character Image -->
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAYAAAB5fY51AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0AdFW/JcAAAVOSURBVHhe7d3bjyR3FMDhf2dDgwMOhgfDg4ODg4MDBwcHBwfDwcHBB2O3f2fDwcHBwcHBgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBYwC/r7pS+QpC/T4AAAAASUVORK5CYII=" alt="Elsa Character" class="elsa-character">
+
+        <header class="header">
+            <h1>HeyElsa AI</h1>
+            <p>Your Intelligent AI Crypto Co-Pilot for Web3</p>
+        </header>
+
+        <section class="intro-section">
+            <p>HeyElsa AI simplifies complex blockchain interactions, enabling users of all experience levels to navigate crypto with natural language and voice commands.</p>
+        </section>
+
+        <section>
+            <h2 class="section-header">Key Features</h2>
+            <div class="main-features-grid">
+                <div class="feature-card">
+                    <span class="icon">🗣️</span>
+                    <h3>Natural Language Transactions</h3>
+                    <p>Simply type or say "Send $50 ETH to my friend." Elsa handles wallet routing, bridging, swaps & signing.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">✨</span>
+                    <h3>Intent-Based Automation</h3>
+                    <p>Elsa interprets goals ("Stake on Cosmos") and executes multi-step blockchain workflows for you.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📈</span>
+                    <h3>Real-Time Data & Insights</h3>
+                    <p>Monitors markets, on-chain data, social sentiment, and alerts you to opportunities instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🏆</span>
+                    <h3>Rewards & Points System (EP)</h3>
+                    <p>Earn Elsa Points through platform activity, potentially converting into future governance or utility tokens.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🔗</span>
+                    <h3>Multi-Chain & Cross-Asset</h3>
+                    <p>Works across Base, Ethereum, Solana, and more, simplifying complex DeFi/crypto operations.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🛡️</span>
+                    <h3>Security & Risk Management</h3>
+                    <p>Built-in checks and smart execution reduce exposure to common DeFi pitfalls and risks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Gemini API Powered Section -->
+        <section id="llm-strategy-section">
+            <h2 class="section-header">✨ Elsa's Strategy Generator (Powered by Gemini)</h2>
+            <p class="text-center mb-4">Simulate Elsa's intent-based automation. Tell the AI Co-Pilot your crypto goal and get a step-by-step, current strategy.</p>
+
+            <textarea id="strategy-input" rows="3" placeholder="Example: What's the best way to earn yield on my stablecoins on the Base network right now?" class="w-full"></textarea>
+
+            <div class="flex justify-center">
+                <button id="generate-btn" onclick="generateStrategy()">
+                    <span id="loading-spinner" style="display: none;">🔄</span>
+                    ✨ Generate Strategy
+                </button>
+            </div>
+            <div id="loading-indicator" class="text-center">Elsa is consulting the on-chain data and market analysis...</div>
+
+            <div id="strategy-output" class="text-sm">
+                The generated strategy will appear here. It will be grounded in real-time data using Google Search.
+            </div>
+            <div id="sources-output" class="sources-list hidden"></div>
+        </section>
+        <!-- End New Gemini API Powered Section -->
+
+        <section>
+            <h2 class="section-header">Why HeyElsa AI Matters</h2>
+            <div class="why-it-matters-section">
+                <div class="why-it-matters-text">
+                    <p>Traditional crypto and DeFi interfaces are often intimidating due to multiple wallets, bridges, gas fees, and numerous blockchains.</p>
+                    <p>HeyElsa bridges this gap by offering an intuitive, AI-driven layer, **lowering the barrier to entry** and making advanced crypto actions more accessible for everyone.</p>
+                    <p>It translates everyday language into on-chain operations, empowering more users to participate in DeFi, engage with crypto assets, and manage portfolios without needing deep technical expertise.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="accessibilityChart"></canvas>
+                </div>
+            </div>
+            <div class="multi-chain-section">
+                <span class="chain-pill">🌐 Base</span>
+                <span class="chain-pill">♦️ Ethereum</span>
+                <span class="chain-pill">☀️ Solana</span>
+                <span class="chain-pill">➕ More Chains</span>
+            </div>
+        </section>
+
+        <section class="considerations-section">
+            <h2 class="section-header text-dark-red">Considerations & Next Steps</h2>
+            <ul>
+                <li>Maintain good wallet-security practices (owning private keys, verifying addresses, etc.).</li>
+                <li>Tokenomics (governance/reward token) details and points-to-token conversion are still unfolding.</li>
+                <li>Begin with smaller amounts and familiarize yourself with the UI/workflows.</li>
+            </ul>
+        </section>
+
+        <footer class="cta-footer">
+            <a href="https://www.heyelsa.ai/" target="_blank" rel="noopener noreferrer">Start Your Crypto Journey with Elsa!</a>
+        </footer>
+    </div>
+
+    <script>
+        // --- Firebase Configuration (Required Canvas Boilerplate - Not used for LLM) ---
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // --- LLM Logic ---
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=";
+        const API_KEY = ""; // Canvas will provide this during runtime
+
+        // Helper function for exponential backoff retry logic
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    } else if (response.status === 429 && i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    throw new Error(`API call failed with status: ${response.status}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function generateStrategy() {
+            const inputElement = document.getElementById('strategy-input');
+            const outputElement = document.getElementById('strategy-output');
+            const sourcesElement = document.getElementById('sources-output');
+            const buttonElement = document.getElementById('generate-btn');
+            const loadingElement = document.getElementById('loading-indicator');
+            const userGoal = inputElement.value.trim();
+
+            if (!userGoal) {
+                outputElement.innerHTML = "<span style='color: var(--primary-red); font-weight: bold;'>Please enter a DeFi goal or question for Elsa!</span>";
+                return;
+            }
+
+            // UI State: Loading
+            buttonElement.disabled = true;
+            buttonElement.innerHTML = '🔄 Generating...';
+            loadingElement.style.display = 'block';
+            outputElement.textContent = 'Awaiting real-time market data...';
+            sourcesElement.classList.add('hidden');
+            sourcesElement.innerHTML = '';
+
+
+            const systemPrompt = `You are HeyElsa AI's advanced DeFi Strategy Co-Pilot. Your goal is to simplify complex cryptocurrency goals into safe, step-by-step, executable strategies. Base your advice on the latest information available from Google Search. Do not give direct financial advice.
+
+            Structure the response as follows:
+            1. **Strategy Title:** A bold, concise title for the plan.
+            2. **Summary:** A 1-2 sentence overview.
+            3. **Step-by-Step Plan:** Use a numbered list for the execution steps, mimicking the automated flow of HeyElsa. Always include safety/risk steps.`;
+
+            const userQuery = `Generate a detailed, step-by-step DeFi strategy for the user goal: ${userGoal}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }], // Critical for real-time crypto advice
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetchWithRetry(API_URL + API_KEY, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+
+                    // Display results
+                    outputElement.textContent = text;
+                    
+                    if (sources.length > 0) {
+                        let sourcesHtml = '<strong>Sources:</strong><ul>';
+                        sources.forEach((source, index) => {
+                            sourcesHtml += `<li>${index + 1}. <a href="${source.uri}" target="_blank" rel="noopener noreferrer">${source.title || source.uri}</a></li>`;
+                        });
+                        sourcesHtml += '</ul>';
+                        sourcesElement.innerHTML = sourcesHtml;
+                        sourcesElement.classList.remove('hidden');
+                    } else {
+                        sourcesElement.classList.add('hidden');
+                    }
+
+                } else {
+                    outputElement.textContent = "Error: Could not generate strategy. Please try a different goal.";
+                    console.error("Gemini API returned an unexpected structure:", result);
+                }
+
+            } catch (error) {
+                outputElement.textContent = "Error: Failed to connect to the Gemini API. Please check your network or try again later.";
+                console.error("Fetch Error:", error);
+            } finally {
+                // UI State: Done
+                buttonElement.disabled = false;
+                buttonElement.innerHTML = '✨ Generate Strategy';
+                loadingElement.style.display = 'none';
+            }
+        }
+
+        // Chart Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctxAccessibility = document.getElementById('accessibilityChart');
+            if (ctxAccessibility) {
+                new Chart(ctxAccessibility, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Current Complexity', 'Elsa-Powered Simplicity'],
+                        datasets: [{
+                            label: 'User Effort',
+                            data: [80, 20],
+                            backgroundColor: [
+                                'rgba(231, 76, 60, 0.8)',
+                                'rgba(46, 204, 113, 0.8)'
+                            ],
+                            borderColor: [
+                                '#E74C3C',
+                                '#2ECC71'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            legend: { display: false },
+                            title: {
+                                display: true,
+                                text: 'Effort Level in Blockchain Interaction',
+                                font: { family: 'Poppins', size: 14, weight: '600' },
+                                color: '#2C3E50'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => {
+                                        let label = context.dataset.label || '';
+                                        if (label) { label += ': '; }
+                                        if (context.parsed.x !== null) { label += context.parsed.x + '%'; }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true, max: 100,
+                                ticks: { callback: (value) => value + '%', color: '#7F8C8D' },
+                                grid: { display: false }
+                            },
+                            y: {
+                                ticks: { color: '#2C3E50', font: { family: 'Open Sans', weight: '600' } },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
